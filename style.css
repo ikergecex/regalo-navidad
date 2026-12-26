@@ -1,0 +1,407 @@
+#nieve {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 10;
+}
+
+.copo {
+    position: absolute;
+
+    top: -20px;
+
+    color: white;
+
+    user-select: none;
+
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+
+    0% {
+        transform: translateY(-20px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh);
+        opacity: 0.3;
+    }
+
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background: linear-gradient(
+        180deg,
+        #07152e,
+        #17365d
+    );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+}
+
+.pantalla-inicio {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    color: #ffd700;
+}
+
+p {
+    font-size: 20px;
+    margin: 20px;
+}
+
+.arbol {
+    font-size: 130px;
+    margin: 30px;
+
+    animation: flotar 3s infinite ease-in-out;
+}
+
+button {
+    background-color: #c62828;
+    color: white;
+
+    border: none;
+    border-radius: 15px;
+
+    padding: 18px 35px;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e53935;
+    transform: scale(1.1);
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.pantalla-regalos {
+    display: none;
+
+    min-height: 100vh;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.contenedor-regalos {
+    display: flex;
+
+    justify-content: center;
+    gap: 40px;
+
+    margin-top: 50px;
+}
+
+.regalo {
+    font-size: 80px;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    transition: transform 0.3s;
+}
+
+.regalo:hover {
+    background: none;
+
+    transform: scale(1.3) rotate(10deg);
+}
+
+.ventana-regalo {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.contenido-regalo {
+    background: #fff5e6;
+    color: #333;
+
+    padding: 30px;
+    border-radius: 20px;
+
+    text-align: center;
+
+    width: min(400px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.contenido-regalo img {
+    width: 100%;
+    max-height: 300px;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+}
+
+.habitacion {
+    position: relative;
+
+    width: 90%;
+    max-width: 850px;
+    height: 450px;
+
+    margin-top: 30px;
+
+    background: linear-gradient(
+        180deg,
+        #6d3b32 0%,
+        #8b4a3c 70%,
+        #5d3828 70%,
+        #44291f 100%
+    );
+
+    border: 12px solid #3e241c;
+    border-radius: 20px;
+
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+
+    overflow: hidden;
+}
+
+.chimenea {
+    position: absolute;
+
+    left: 8%;
+    bottom: 18%;
+
+    font-size: 100px;
+
+    animation: fuego 1.5s infinite alternate;
+}
+
+.arbol-habitacion {
+    position: absolute;
+
+    right: 12%;
+    bottom: 15%;
+
+    font-size: 180px;
+
+    filter: drop-shadow(0 0 15px gold);
+}
+
+.habitacion .contenedor-regalos {
+    position: absolute;
+
+    right: 5%;
+    bottom: 5%;
+
+    display: flex;
+    gap: 15px;
+
+    margin: 0;
+}
+
+.habitacion .regalo {
+    font-size: 65px;
+
+    padding: 5px;
+}
+
+@keyframes fuego {
+    from {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    to {
+        transform: scale(1.1);
+        filter: brightness(1.5);
+    }
+}
+
+#contador {
+    color: #ffd700;
+
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.regalo.descubierto {
+    opacity: 0.7;
+
+    filter: drop-shadow(0 0 15px pink);
+}
+
+.regalo.descubierto:hover {
+    opacity: 1;
+
+    filter: drop-shadow(0 0 25px hotpink);
+}
+
+.pantalla-juego {
+    display: none;
+
+    min-height: 100vh;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#tablero {
+    background: #a8d8ff;
+
+    border: 8px solid #5d3828;
+    border-radius: 15px;
+
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+
+    max-width: 100%;
+    height: auto;
+}
+
+#boton-minijuego {
+    margin-top: 20px;
+
+    background: #2e7d32;
+
+    animation: brilloBoton 2s infinite alternate;
+}
+
+@keyframes brilloBoton {
+    from {
+        box-shadow: 0 0 5px gold;
+    }
+
+    to {
+        box-shadow: 0 0 25px gold;
+    }
+}
+
+.pantalla-final {
+    display: none;
+
+    min-height: 100vh;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("imagenes/fondo-final.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mensaje-final {
+    background: rgba(0, 0, 0, 0.55);
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    max-width: 600px;
+
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+
+    animation: aparecerFinal 2s ease;
+}
+
+.mensaje-final h1 {
+    color: #ffd700;
+    font-size: 42px;
+}
+
+.mensaje-final h2 {
+    color: #ffb6c1;
+}
+
+.mensaje-final p {
+    color: white;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+@keyframes aparecerFinal {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}

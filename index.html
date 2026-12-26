@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra aventura navideña 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="nieve"></div>
+
+    <div class="pantalla-inicio">
+
+        <h1>Una sorpresa especial</h1>
+
+        <p>
+            Esta Navidad nadie se queda sin regalo.
+            <br>
+            By papoi Iker :)
+        </p>
+
+        <div class="arbol">
+            🎄
+        </div>
+
+        <button id="boton-comenzar">
+            🎁 Comenzar aventura
+        </button>
+
+    </div>
+    <div class="pantalla-regalos" id="pantalla-regalos">
+
+    <h1>🎄 Encuentra los regalos (67% possible) 🎄</h1>
+
+    <p>
+        Hay tres sorpresas preparadas para ti <3</3>
+    </p>
+
+    <p id="contador">
+        Regalos descubiertos: 0 / 3
+    </p>
+    <button id="boton-minijuego" style="display: none;">
+    🎮 Jugar a El Gusanillo Navideño
+    </button>
+
+    <div class="habitacion">
+
+        <div class="chimenea">
+            🚶‍♂️‍➡️
+        </div>
+
+        <div class="arbol-habitacion">
+            🎄
+        </div>
+
+        <div class="contenedor-regalos">
+
+            <button class="regalo" id="regalo1" onclick="abrirRegalo(1)">
+                🎁
+            </button>
+
+            <button class="regalo" id="regalo2" onclick="abrirRegalo(2)">
+                🎁
+            </button>
+
+            <button class="regalo" id="regalo3" onclick="abrirRegalo(3)">
+                🎁
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="pantalla-juego" id="pantalla-juego">
+
+    <h1>GUSANILLO NAVIDEÑO</h1>
+
+    <p>
+        Ayuda al lil worm a conseguir su manzana :3
+    </p>
+
+    <h2 id="nombre-nivel">Nivel 1</h2>
+    <canvas id="tablero" width="600" height="400"></canvas>
+    <p id="estado-juego" aria-live="polite">
+    Cómete la manzana y llega al portal.
+</p>
+
+    <p>
+        ⬆️W ⬅️A ⬇️S ➡️D para moverte
+    </p>
+
+    <button id="reiniciar-juego">
+        🔄 Reiniciar nivel
+    </button>
+    <button id="siguiente-nivel" style="display: none;">
+    Jugar SIGUIENTE nivel
+    </button>
+
+</div>
+
+    <div class="pantalla-final" id="pantalla-final">
+
+    <div class="mensaje-final">
+
+        <h1>Feliz Navidad <33</33></h1>
+
+        <p>
+            Espero que te haya gustado este pequeño regalo.
+        </p>
+
+        <p>
+            He preparado esto con mis buenos conocimientos de ingeniero + gran ayuda del colega copilot
+        </p>
+
+        <p>
+            Espero que te alegre hou hou hou
+        </p>
+
+        <h2>By Iker papoi</h2>
+
+    </div>
+
+</div>
+
+    <div class="ventana-regalo" id="ventana-regalo">
+
+        <div class="contenido-regalo">
+
+            <h2 id="titulo-regalo"></h2>
+
+            <img id="imagen-regalo" src="" alt="Recuerdo especial">
+
+            <p id="mensaje-regalo"></p>
+
+            <button onclick="cerrarRegalo()">
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
