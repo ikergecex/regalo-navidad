@@ -405,3 +405,58 @@ button:hover {
     }
 
 }
+
+.controles-movil {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.fila-controles {
+    display: flex;
+    gap: 8px;
+}
+
+.controles-movil button {
+    width: 65px;
+    height: 65px;
+
+    padding: 0;
+
+    font-size: 28px;
+
+    border-radius: 15px;
+
+    background: #c62828;
+    color: white;
+
+    border: 2px solid #ffd700;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+.controles-movil button:active {
+    background: #ff5252;
+    transform: scale(0.9);
+}
+
+@media (max-width: 768px) {
+
+    .controles-movil {
+        display: flex;
+    }
+
+    #tablero {
+        width: 95%;
+        height: auto;
+    }
+
+    .pantalla-juego h1 {
+        font-size: 28px;
+    }
+
+}
