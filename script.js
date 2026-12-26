@@ -604,3 +604,19 @@ document.getElementById("siguiente-nivel").addEventListener("click", function() 
 });
 
 cargarNivel(0);
+
+document.getElementById("arriba").addEventListener("click", function() {
+    moverGusano(0, -1);
+});
+
+document.getElementById("abajo").addEventListener("click", function() {
+    moverGusano(0, 1);
+});
+
+document.getElementById("izquierda").addEventListener("click", function() {
+    moverGusano(-1, 0);
+});
+
+document.getElementById("derecha").addEventListener("click", function() {
+    moverGusano(1, 0);
+});
