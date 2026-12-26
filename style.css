@@ -407,7 +407,7 @@ button:hover {
 }
 
 .controles-movil {
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
@@ -457,6 +457,40 @@ button:hover {
 
     .pantalla-juego h1 {
         font-size: 28px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .pantalla-juego {
+        justify-content: flex-start;
+        padding: 10px;
+    }
+
+    .pantalla-juego h1 {
+        font-size: 25px;
+        margin: 10px;
+    }
+
+    .pantalla-juego h2 {
+        font-size: 20px;
+        margin: 10px;
+    }
+
+    .pantalla-juego p {
+        font-size: 15px;
+        margin: 10px;
+    }
+
+    .controles-movil {
+        margin-top: 10px;
+    }
+
+    .controles-movil button {
+        width: 55px;
+        height: 55px;
+        font-size: 25px;
     }
 
 }
